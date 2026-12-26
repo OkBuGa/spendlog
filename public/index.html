@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- This line is needed for a correct size on phones. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendLog</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>SpendLog</h1>
+    <p>See where your money goes.</p>
+  </header>
+
+  <main>
+    <!-- General error messages, for example when the server is not running -->
+    <p id="message" role="alert" hidden></p>
+
+    <div class="left">
+      <section>
+        <h2>Add an expense</h2>
+        <form id="expense-form" novalidate>
+          <label>Title
+            <input name="title" maxlength="50" autocomplete="off">
+            <span class="error" data-field="title"></span>
+          </label>
+          <label>Amount in €
+            <input name="amount" type="number" min="0.01" step="0.01">
+            <span class="error" data-field="amount"></span>
+          </label>
+          <label>Category
+            <select name="category"></select>
+            <span class="error" data-field="category"></span>
+          </label>
+          <label>Date
+            <input name="date" type="date">
+            <span class="error" data-field="date"></span>
+          </label>
+          <button type="submit">Add expense</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="right">
+      <section>
+        <div class="month">
+          <button type="button" id="previous">Previous</button>
+          <h2 id="month-name" aria-live="polite"></h2>
+          <button type="button" id="next">Next</button>
+        </div>
+        <p class="total"><strong id="total"></strong> spent in this month</p>
+        <ul id="summary"></ul>
+      </section>
+
+      <section>
+        <h2>Expenses</h2>
+        <ul id="expenses"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
